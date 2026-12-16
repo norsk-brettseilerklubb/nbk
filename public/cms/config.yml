@@ -144,6 +144,8 @@ collections:
               - { label: "Navn", name: "name", widget: "string" }
               - { label: "Plassering", name: "plassering", widget: "string", required: false }
           - { label: "OL — kildenote", name: "ol_kilde", widget: "string", required: false }
+          - { label: "OL — lenketekst", name: "ol_lenke_tekst", widget: "string", required: false }
+          - { label: "OL — lenke (URL)", name: "ol_lenke", widget: "string", required: false }
           - { label: "Pionerer — eyebrow", name: "pioner_eyebrow", widget: "string" }
           - { label: "Pionerer — tittel", name: "pioner_title", widget: "string" }
           - { label: "Pionerer — intro", name: "pioner_intro", widget: "text" }
@@ -208,6 +210,28 @@ collections:
       - { label: "Innhold", name: "body", widget: "markdown" }
       - { label: "Sted", name: "location", widget: "string", required: false }
       - { label: "Lenke", name: "link", widget: "string", required: false, hint: "Valgfri. Gjør hele nyhetskortet klikkbart, f.eks. /legendekoppen/" }
+
+  # Artikler — lengre saker; hver artikkel får egen side på /artikler/<slug>/ ved deploy
+  - name: "artikler"
+    label: "Artikler"
+    folder: "public/content/artikler"
+    format: "json"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Tittel", name: "title", widget: "string" }
+      - { label: "Dato", name: "date", widget: "datetime" }
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options: ["Historie", "Portrett", "Fag", "Klubbliv", "Toppidrett"]
+      - { label: "Forfatter", name: "author", widget: "string", default: "Norsk Brettseilerklubb" }
+      - { label: "Bilde", name: "image", widget: "image", required: false }
+      - { label: "Bildetekst / alt-tekst", name: "image_alt", widget: "string", required: false }
+      - { label: "Ingress", name: "summary", widget: "text", hint: "Vises i oversikten og i delinger (Facebook o.l.)" }
+      - { label: "Innhold", name: "body", widget: "markdown", hint: "Bruk ## for mellomtitler. Tabeller støttes ikke." }
+      - { label: "Utkast (ikke publiser)", name: "draft", widget: "boolean", default: false, required: false }
 
   # Events
   - name: "events"
