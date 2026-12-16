@@ -97,6 +97,7 @@ Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettsei
 <div id="cms-ol-list" class="space-y-4 max-w-4xl mx-auto">
 <!-- Fylles av JS -->
 </div>
+<div class="mt-10 text-center"><a id="cms-ol-lenke" href="/artikler/norske-olympiere-pa-brett/" class="inline-block px-7 py-3 rounded-full bg-primary text-on-primary font-headline font-bold uppercase text-sm tracking-tight hover:scale-105 transition">Les historien om OL-brettseilerne</a></div>
 <p id="cms-ol-kilde" class="mt-8 text-center text-xs text-outline font-label uppercase tracking-wider">Kilde: Olympedia. Plassering er sluttplassering i klassen.</p>
 </div>
 </section>
@@ -153,6 +154,8 @@ Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettsei
     set('cms-ol-title', d.ol_title);
     set('cms-ol-intro', d.ol_intro);
     set('cms-ol-kilde', d.ol_kilde);
+    if (d.ol_lenke) setAttr('cms-ol-lenke', 'href', d.ol_lenke);
+    set('cms-ol-lenke', d.ol_lenke_tekst);
     set('cms-pioner-eyebrow', d.pioner_eyebrow);
     set('cms-pioner-title', d.pioner_title);
     set('cms-pioner-intro', d.pioner_intro);
