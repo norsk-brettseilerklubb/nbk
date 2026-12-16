@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html class="light" lang="no"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NBK | Nyheter</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/favicon.ico" sizes="32x32"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#3c73aa",
+              "secondary": "#ab3600",
+              "outline-variant": "#c1c7d1",
+              "on-secondary-fixed": "#390c00",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#ffb59c",
+              "on-secondary": "#ffffff",
+              "on-tertiary-fixed-variant": "#51453a",
+              "primary-fixed-dim": "#9ecaff",
+              "inverse-primary": "#9ecaff",
+              "tertiary-container": "#7b6d61",
+              "on-primary-fixed-variant": "#00497c",
+              "tertiary-fixed-dim": "#d5c3b5",
+              "primary": "#1d5a90",
+              "on-tertiary-fixed": "#231a11",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed-variant": "#832700",
+              "on-surface-variant": "#42474f",
+              "outline": "#727780",
+              "surface-variant": "#dde2f3",
+              "tertiary-fixed": "#f2dfd0",
+              "on-primary-fixed": "#001d36",
+              "on-tertiary-container": "#fff2ea",
+              "on-background": "#161c27",
+              "surface-container-highest": "#dde2f3",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-on-surface": "#ecf0ff",
+              "surface": "#f9f9ff",
+              "surface-container-high": "#e3e8f9",
+              "surface-bright": "#f9f9ff",
+              "secondary-container": "#ff6e39",
+              "surface-container-low": "#f1f3ff",
+              "primary-fixed": "#d1e4ff",
+              "background": "#f9f9ff",
+              "surface-dim": "#d4daea",
+              "on-secondary-container": "#611b00",
+              "surface-container": "#e8eeff",
+              "on-surface": "#161c27",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#f0f5ff",
+              "inverse-surface": "#2a303d",
+              "surface-tint": "#276197",
+              "secondary-fixed": "#ffdbcf",
+              "surface-container-lowest": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary": "#62554a"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Lexend"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .prose h2 { font-size: 1.5rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+      .prose h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+      .prose p { margin-bottom: 1rem; line-height: 1.8; }
+      .prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+      .prose li { margin-bottom: 0.25rem; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-8 py-4 max-w-screen-2xl mx-auto">
+<a href="/" class="text-2xl font-black text-blue-900 italic font-headline uppercase tracking-tight"><img src="/img/nbk-logo-bla.svg" alt="NBK – Norsk Brettseilerklubb" class="h-10 w-auto dark:hidden"/><img src="/img/nbk-logo-hvit.svg" alt="NBK – Norsk Brettseilerklubb" class="h-10 w-auto hidden dark:block"/></a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-blue-600 border-b-2 border-orange-500 pb-1 font-headline font-bold uppercase tracking-tight hover:scale-105 transition-transform duration-300" href="/nyheter/">Nyheter</a>
+<a class="text-slate-700 font-medium hover:text-blue-600 font-headline font-bold uppercase tracking-tight hover:scale-105 transition-transform duration-300" href="/grener/">Grener</a>
+<a class="text-slate-700 font-medium hover:text-blue-600 font-headline font-bold uppercase tracking-tight hover:scale-105 transition-transform duration-300" href="/events/">Events</a>
+<a class="text-slate-700 font-medium hover:text-blue-600 font-headline font-bold uppercase tracking-tight hover:scale-105 transition-transform duration-300" href="/medlemskap/">Medlemskap</a>
+<a class="text-slate-700 font-medium hover:text-blue-600 font-headline font-bold uppercase tracking-tight hover:scale-105 transition-transform duration-300" href="/om-oss/">Om Oss</a>
+<a class="text-slate-700 font-medium hover:text-blue-600 font-headline font-bold uppercase tracking-tight hover:scale-105 transition-transform duration-300" href="/seilnummer/">Seilnummer</a>
+<a class="text-slate-700 font-medium hover:text-blue-600 font-headline font-bold uppercase tracking-tight hover:scale-105 transition-transform duration-300" href="/legender/">Legender</a>
+</div>
+<div class="flex items-center gap-4">
+<a href="/medlemskap/" class="hidden md:block px-6 py-2 rounded-full bg-gradient-to-r from-secondary to-secondary-container text-on-secondary font-headline font-bold uppercase tracking-tight hover:scale-105 transition-all active:scale-95 shadow-lg shadow-secondary/20">
+                    Bli Medlem
+                </a>
+<button class="md:hidden text-primary" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile menu -->
+<div id="mobile-menu" class="hidden md:hidden px-8 pb-4">
+<div class="flex flex-col gap-3">
+<a class="text-blue-600 font-headline font-bold uppercase tracking-tight py-2" href="/nyheter/">Nyheter</a>
+<a class="text-slate-700 font-headline font-bold uppercase tracking-tight py-2" href="/grener/">Grener</a>
+<a class="text-slate-700 font-headline font-bold uppercase tracking-tight py-2" href="/events/">Events</a>
+<a class="text-slate-700 font-headline font-bold uppercase tracking-tight py-2" href="/medlemskap/">Medlemskap</a>
+<a class="text-slate-700 font-headline font-bold uppercase tracking-tight py-2" href="/om-oss/">Om Oss</a>
+<a class="text-slate-700 font-headline font-bold uppercase tracking-tight py-2" href="/seilnummer/">Seilnummer</a>
+<a class="text-slate-700 font-headline font-bold uppercase tracking-tight py-2" href="/legender/">Legender</a>
+</div>
+</div>
+</nav>
+
+<main>
+<article id="nyhet-artikkel" class="hidden">
+<section class="relative min-h-[60vh] flex items-end overflow-hidden bg-on-surface">
+<div class="absolute inset-0 z-0">
+<img id="nyhet-bilde" alt="" class="w-full h-full object-cover" src=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-on-surface/40 to-on-surface/10"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto px-6 md:px-8 w-full pb-14 pt-32">
+<a href="/nyheter/" class="inline-flex items-center gap-2 text-white/70 font-label text-sm uppercase tracking-widest mb-6 hover:text-white transition-colors"><span class="material-symbols-outlined text-sm">arrow_back</span>Alle nyheter</a>
+<div class="flex items-center gap-4 mb-4"><span id="nyhet-dato" class="font-label text-secondary-container font-bold text-sm"></span><span class="w-1 h-1 rounded-full bg-white/50"></span><span id="nyhet-kategori" class="font-label text-white/80 text-sm uppercase tracking-widest"></span></div>
+<h1 id="nyhet-tittel" class="font-headline font-black text-4xl md:text-6xl text-white tracking-tighter uppercase italic leading-none"></h1>
+</div>
+</section>
+<section class="py-16 px-6 md:px-8">
+<div class="max-w-3xl mx-auto">
+<p id="nyhet-ingress" class="text-xl md:text-2xl font-body text-on-surface leading-relaxed mb-10"></p>
+<div id="nyhet-tekst" class="nyhet-tekst text-on-surface-variant text-lg font-body leading-relaxed"></div>
+<div class="mt-16 pt-8 border-t border-outline-variant/40"><a href="/nyheter/" class="text-primary font-headline font-bold uppercase tracking-tight border-b-2 border-primary-container pb-1 hover:text-secondary transition-colors">Se alle nyheter</a></div>
+</div>
+</section>
+</article>
+<section id="nyhet-liste" class="hidden pt-36 pb-24 px-6 md:px-8">
+<div class="max-w-7xl mx-auto">
+<h1 class="font-headline font-black text-5xl md:text-7xl text-primary tracking-tighter uppercase italic mb-4">Nyheter</h1>
+<p class="text-on-surface-variant text-lg mb-12">Siste nytt fra norsk brettseiling.</p>
+<div id="nyhet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</div>
+</section>
+</main>
+<style>
+.nyhet-tekst h2{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.75rem;text-transform:uppercase;font-style:italic;color:#1d5a90;margin:2.5rem 0 1rem;letter-spacing:-0.02em}
+.nyhet-tekst h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;color:#1d5a90;margin:2rem 0 .75rem}
+.nyhet-tekst p{margin:0 0 1.25rem}
+.nyhet-tekst ul{list-style:disc;padding-left:1.5rem;margin:0 0 1.25rem}
+.nyhet-tekst li{margin:.4rem 0}
+.nyhet-tekst a{color:#1d5a90;text-decoration:underline}
+.nyhet-tekst strong{color:#161c27}
+</style>
+
+<!-- Footer -->
+<footer class="bg-slate-50 w-full py-12 px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+<div class="space-y-6">
+<a href="/" class="font-headline font-bold text-blue-900 text-3xl uppercase italic"><img src="/img/nbk-logo-bla.svg" alt="NBK – Norsk Brettseilerklubb" class="h-10 w-auto dark:hidden"/><img src="/img/nbk-logo-hvit.svg" alt="NBK – Norsk Brettseilerklubb" class="h-10 w-auto hidden dark:block"/></a>
+<p class="text-slate-500 font-body text-sm leading-relaxed">
+                    Norsk Brettseilerklubb jobber for å fremme brettsport i Norge gjennom arrangementer, utdanning og miljøbygging langs hele kysten.
+                </p>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-headline font-bold text-on-surface uppercase tracking-wider text-sm mb-2">Navigasjon</h4>
+<a class="text-slate-500 hover:text-blue-600 font-body text-sm" href="/grener/">Grener</a>
+<a class="text-slate-500 hover:text-blue-600 font-body text-sm" href="/events/">Events</a>
+<a class="text-slate-500 hover:text-blue-600 font-body text-sm" href="/seilnummer/">Seilnummer</a>
+<a class="text-slate-500 hover:text-blue-600 font-body text-sm" href="/klubber/">Klubber</a>
+<a class="text-slate-500 hover:text-blue-600 font-body text-sm" href="/dokumenter/">Dokumenter</a>
+<a class="text-slate-500 hover:text-blue-600 font-body text-sm" href="/lenker/">Lenker</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-headline font-bold text-on-surface uppercase tracking-wider text-sm mb-2">Finn oss</h4>
+<p id="footer-email" class="text-slate-500 font-body text-sm">post@nbk.no</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-headline font-bold text-on-surface uppercase tracking-wider text-sm">Nyhetsbrev</h4>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary" placeholder="Din e-post" type="email"/>
+<button class="absolute right-2 top-1.5 p-1.5 bg-primary text-on-primary rounded-md">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 max-w-7xl mx-auto">
+<p id="footer-text" class="text-slate-500 font-body text-sm">&copy; 2025 Norsk Brettseilerklubb. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+// Nyhetsside: /nyheter/?a=<filnavn uten .json> viser én artikkel, ellers liste
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function inline(t) {
+  return t
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, url) => '<a href="' + url.replace(/"/g, '&quot;') + '">' + txt + '</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+}
+
+function renderMarkdown(md) {
+  if (!md) return '';
+  const blocks = esc(md).replace(/\r/g, '').split(/\n{2,}/);
+  return blocks.map(b => {
+    const lines = b.split('\n');
+    if (/^### /.test(b)) return '<h3>' + inline(b.slice(4)) + '</h3>';
+    if (/^## /.test(b)) return '<h2>' + inline(b.slice(3)) + '</h2>';
+    if (/^# /.test(b)) return '<h2>' + inline(b.slice(2)) + '</h2>';
+    if (lines.every(l => /^[-*] /.test(l))) return '<ul>' + lines.map(l => '<li>' + inline(l.slice(2)) + '</li>').join('') + '</ul>';
+    return '<p>' + inline(lines.join('<br>')) + '</p>';
+  }).join('');
+}
+
+function dato(d) {
+  const x = new Date(d);
+  return isNaN(x) ? '' : x.toLocaleDateString('no', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+async function hentAlle() {
+  const files = await (await fetch('/content/nyheter/index.json')).json();
+  const items = await Promise.all(files.map(async f => {
+    const r = await fetch('/content/nyheter/' + f);
+    return r.ok ? { ...(await r.json()), slug: f.replace(/\.json$/, '') } : null;
+  }));
+  return items.filter(Boolean).sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+async function visArtikkel(slug) {
+  const r = await fetch('/content/nyheter/' + encodeURIComponent(slug) + '.json');
+  if (!r.ok) return visListe();
+  const n = await r.json();
+  document.title = 'NBK | ' + (n.title || 'Nyhet');
+  const img = document.getElementById('nyhet-bilde');
+  if (n.image) img.src = n.image; else img.remove();
+  document.getElementById('nyhet-dato').textContent = dato(n.date);
+  document.getElementById('nyhet-kategori').textContent = n.category === 'Hoydepunkt' ? 'Høydepunkt' : (n.category || 'Nyhet');
+  document.getElementById('nyhet-tittel').textContent = n.title || '';
+  document.getElementById('nyhet-ingress').textContent = n.summary || '';
+  document.getElementById('nyhet-tekst').innerHTML = renderMarkdown(n.body);
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta && n.summary) meta.setAttribute('content', n.summary);
+  document.getElementById('nyhet-artikkel').classList.remove('hidden');
+}
+
+async function visListe() {
+  document.title = 'NBK | Nyheter';
+  const alle = await hentAlle();
+  document.getElementById('nyhet-grid').innerHTML = alle.map(n => {
+    const href = n.link || ('/nyheter/?a=' + encodeURIComponent(n.slug));
+    return '<a href="' + esc(href) + '" class="group block overflow-hidden rounded-xl bg-surface-container-low transition-transform duration-500 hover:-translate-y-2">' +
+      (n.image ? '<div class="aspect-video overflow-hidden"><img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="' + esc(n.image) + '"/></div>' : '') +
+      '<div class="p-6"><span class="text-secondary font-label text-xs font-bold mb-2 block uppercase">' + esc(dato(n.date)) + '</span>' +
+      '<h2 class="font-headline font-bold text-xl mb-2 uppercase italic group-hover:text-primary transition-colors">' + esc(n.title) + '</h2>' +
+      '<p class="text-on-surface-variant text-sm line-clamp-3">' + esc(n.summary) + '</p></div></a>';
+  }).join('');
+  document.getElementById('nyhet-liste').classList.remove('hidden');
+}
+
+const aktiv = new URLSearchParams(location.search).get('a');
+(aktiv ? visArtikkel(aktiv) : visListe()).catch(e => console.error('Nyheter:', e));
+
+async function loadFooter() {
+  try {
+    const res = await fetch('/content/settings.json');
+    if (!res.ok) return;
+    const s = await res.json();
+    if (s.footer_text) { const el = document.getElementById('footer-text'); if (el) el.textContent = s.footer_text; }
+    if (s.contact_email) { const el = document.getElementById('footer-email'); if (el) el.textContent = s.contact_email; }
+  } catch (e) {}
+}
+loadFooter();
+</script>
+<script src="/js/bildekreditt.js"></script>
+</body></html>
