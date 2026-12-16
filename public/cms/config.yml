@@ -131,6 +131,19 @@ collections:
               - { label: "Navn", name: "name", widget: "string" }
               - { label: "Klasse / disiplin", name: "klasse", widget: "string", required: false }
               - { label: "Årstall", name: "ar", widget: "string", required: false }
+          - { label: "OL — eyebrow", name: "ol_eyebrow", widget: "string" }
+          - { label: "OL — tittel", name: "ol_title", widget: "string" }
+          - { label: "OL — intro", name: "ol_intro", widget: "text" }
+          - label: "OL-deltakere"
+            name: "ol"
+            widget: "list"
+            fields:
+              - { label: "Årstall", name: "ar", widget: "string" }
+              - { label: "Sted", name: "sted", widget: "string", required: false }
+              - { label: "Klasse / brett", name: "klasse", widget: "string", required: false }
+              - { label: "Navn", name: "name", widget: "string" }
+              - { label: "Plassering", name: "plassering", widget: "string", required: false }
+          - { label: "OL — kildenote", name: "ol_kilde", widget: "string", required: false }
           - { label: "Pionerer — eyebrow", name: "pioner_eyebrow", widget: "string" }
           - { label: "Pionerer — tittel", name: "pioner_title", widget: "string" }
           - { label: "Pionerer — intro", name: "pioner_intro", widget: "text" }
