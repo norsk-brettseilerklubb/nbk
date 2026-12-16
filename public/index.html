@@ -223,7 +223,7 @@
 <h2 class="font-headline font-black text-5xl md:text-6xl text-primary tracking-tighter uppercase italic leading-none">Siste Nytt <span class="text-outline-variant">&amp;</span> Events</h2>
 <p class="text-on-surface-variant mt-4 font-body text-lg">Hold deg oppdatert p&#229; de nyeste konkurransene og historiene fra kysten.</p>
 </div>
-<a class="text-primary font-headline font-bold uppercase tracking-tight border-b-2 border-primary-container pb-1 hover:text-secondary transition-colors" href="events/">Se alle nyheter</a>
+<a class="text-primary font-headline font-bold uppercase tracking-tight border-b-2 border-primary-container pb-1 hover:text-secondary transition-colors" href="/nyheter/">Se alle nyheter</a>
 </div>
 <!-- Feed items will be loaded from /api/feeds -->
 <div id="feed-container" class="grid grid-cols-1 md:grid-cols-12 gap-6">
@@ -451,7 +451,7 @@ async function loadNews() {
     const items = await Promise.all(
       filenames.map(async f => {
         const res = await fetch('/content/nyheter/' + f);
-        return res.ok ? res.json() : null;
+        return res.ok ? { ...(await res.json()), slug: f.replace(/\.json$/, '') } : null;
       })
     );
     const valid = items.filter(Boolean);
@@ -462,10 +462,11 @@ async function loadNews() {
     const container = document.getElementById('feed-container');
     let html = '';
     valid.slice(0, 4).forEach((item, i) => {
-      const aapne = item.link ? `<a href="${item.link}" class="block">` : '';
-      const lukk  = item.link ? '</a>' : '';
-      const aapne2 = item.link ? `<a href="${item.link}" class="block h-full">` : '';
-      const lukk2  = item.link ? '</a>' : '';
+      const href = item.link || ('/nyheter/?a=' + encodeURIComponent(item.slug));
+      const aapne = `<a href="${href}" class="block">`;
+      const lukk  = '</a>';
+      const aapne2 = `<a href="${href}" class="block h-full">`;
+      const lukk2  = '</a>';
       if (i === 0) {
         html += `<div class="md:col-span-8 group cursor-pointer overflow-hidden rounded-xl bg-surface-container-low transition-transform duration-500 hover:-translate-y-2">${aapne}
           ${item.image ? `<div class="aspect-[16/9] overflow-hidden"><img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="${item.image}"/></div>` : ''}
