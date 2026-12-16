@@ -7,6 +7,22 @@
 // Begge kopp-variantene teller på veggen:
 //   51936344375582 = original (Gelato-synket, brukes av Vipps-flyten)
 //   59932864971038 = «personalisert» (manuell fulfillment, opt-ut-kassen fra 11.9.2026)
+import { getStore } from "@netlify/blobs";
+
+// Shopify gir bare ordrer fra de siste 60 dagene uten read_all_orders-tillatelsen.
+// Derfor lagres hver kopp permanent i Blobs («legendevegg»/«wall»), slik at eldre
+// kjøp ikke faller ut av veggen. Shopify-data overstyrer lagret data for ordrer
+// som fortsatt er innenfor vinduet (så «skjul» i notatet virker der).
+// SEED = kopper som allerede hadde falt ut da dette ble innført (16.12.2026).
+// For å skjule en eldre ordre: sett hidden:true på den i blobben (eller her i SEED).
+const SEED = {
+  "8616280359198": { sail: "NOR 234", prefix: "NOR", name: "Remi", year: 1989, gave: false, created: "2026-06-28T11:57:00+02:00" }, // #1008
+  "8616411693342": { sail: "NOR 111", prefix: "NOR", name: "Bernt", year: 1980, gave: false, created: "2026-06-28T13:06:00+02:00" }, // #1009
+  "8710052512030": { sail: "NOR 83", prefix: "NOR", name: "Inge", year: 1988, gave: false, created: "2026-07-26T20:38:28+02:00" }, // #1010
+  "8847271428382": { hidden: true }, // #1011 skjul (feilkopp)
+  "8881180606750": { sail: "NOR 111", prefix: "NOR", name: "Bernt", year: 1980, gave: false, created: "2026-09-12T05:30:00+02:00" }, // #1012 (samme som #1009 – fjernes av dedup)
+};
+
 const LEGENDEKOPP_VARIANT_IDS = new Set([51936344375582, 59932864971038]);
 
 async function getShopifyAccessToken(shop) {
@@ -46,7 +62,10 @@ export default async (req) => {
     );
     const data = await res.json();
     const orders = Array.isArray(data.orders) ? data.orders : [];
-    const legends = [];
+    const store = getStore("legendevegg");
+    let saved = {};
+    try { saved = (await store.get("wall", { type: "json" })) || {}; } catch {}
+    const wall = { ...SEED, ...saved };
     for (const o of orders) {
       if (o.cancelled_at) continue;
       const mugItems = (o.line_items || []).filter(li => LEGENDEKOPP_VARIANT_IDS.has(Number(li.variant_id)));
@@ -63,7 +82,7 @@ export default async (req) => {
       // ordren. Brukes til vareprøver, interne testkjøp og duplikater — og
       // hvis noen senere ber om å bli fjernet fra veggen. Ordren beholdes
       // intakt i Shopify (regnskap, sporing, historikk). (2026-07-16)
-      if (visning === "skjul") continue;
+      if (visning === "skjul") { wall[String(o.id)] = { hidden: true }; continue; }
       const navn = props._Navn || field(note, "Navn");
       const arstall = parseInt(props.Siden || props["Årstall"] || field(note, "Årstall"), 10);
       const gave = !!props._Gave_fra || /Gave fra:/.test(note);
@@ -77,7 +96,22 @@ export default async (req) => {
       } else {
         item.sail = seil; // kun_nummer / default
       }
-      legends.push(item);
+      wall[String(o.id)] = item;
+    }
+    // Ordrer kansellert innenfor vinduet skal også ut av veggen
+    for (const o of orders) if (o.cancelled_at && wall[String(o.id)]) wall[String(o.id)] = { hidden: true };
+    if (JSON.stringify(wall) !== JSON.stringify(saved)) {
+      try { await store.setJSON("wall", wall); } catch (e) { console.error("legends: kunne ikke lagre", e); }
+    }
+    // Én rad per seilnummer (eldste kjøp vinner); anonyme telles hver for seg
+    const bySail = new Map();
+    const legends = [];
+    const visible = Object.values(wall).filter(x => x && !x.hidden && x.sail)
+      .sort((a, b) => String(a.created || "").localeCompare(String(b.created || "")));
+    for (const x of visible) {
+      if (x.anonymous) { legends.push(x); continue; }
+      const k = x.sail.toUpperCase().replace(/\s+/g, " ");
+      if (!bySail.has(k)) { bySail.set(k, x); legends.push(x); }
     }
     legends.sort((a, b) => String(b.created || "").localeCompare(String(a.created || "")));
     return Response.json({ legends }, { headers: { "Cache-Control": "public, max-age=60" } });
