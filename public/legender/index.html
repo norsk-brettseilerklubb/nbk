@@ -52,7 +52,7 @@
 <span class="font-label text-secondary font-bold uppercase tracking-[0.3em] text-sm mb-4 block">Norsk brettseilings historie</span>
 <h1 id="cms-hero-title" class="font-headline text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-none">Legender</h1>
 <p id="cms-hero-subtitle" class="mt-6 text-lg text-on-surface-variant leading-relaxed max-w-md">
-Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettseiling — som æresmedlemmer i NBK, verdensmestre, eller pionerer som introduserte sporten til Norge.
+Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettseiling — som æresmedlemmer i NBK, verdensmestre, olympiere eller pionerer som introduserte sporten til Norge.
 </p>
 </div>
 <div>
@@ -83,6 +83,22 @@ Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettsei
 </div>
 <div id="cms-vm-list" class="space-y-3 max-w-3xl mx-auto">
 <!-- Fylles av JS -->
+</div>
+</section>
+
+<!-- OL-deltakere -->
+<section class="bg-surface-container-low py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12">
+<span id="cms-ol-eyebrow" class="font-label text-secondary font-bold uppercase tracking-[0.3em] text-sm mb-3 block">Fem ringer</span>
+<h2 id="cms-ol-title" class="font-headline text-4xl md:text-5xl font-black italic uppercase tracking-tighter text-primary">Norske olympiere</h2>
+<p id="cms-ol-intro" class="mt-4 text-on-surface-variant max-w-2xl mx-auto">Brettseiling har vært olympisk øvelse siden Los Angeles 1984. Disse har representert Norge på brett i OL — fra Windglider til foil.</p>
+</div>
+<div id="cms-ol-list" class="space-y-4 max-w-4xl mx-auto">
+<!-- Fylles av JS -->
+</div>
+<div class="mt-10 text-center"><a id="cms-ol-lenke" href="/artikler/norske-olympiere-pa-brett/" class="inline-block px-7 py-3 rounded-full bg-primary text-on-primary font-headline font-bold uppercase text-sm tracking-tight hover:scale-105 transition">Les historien om OL-brettseilerne</a></div>
+<p id="cms-ol-kilde" class="mt-8 text-center text-xs text-outline font-label uppercase tracking-wider">Kilde: Olympedia. Plassering er sluttplassering i klassen.</p>
 </div>
 </section>
 
@@ -134,6 +150,12 @@ Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettsei
     set('cms-vm-eyebrow', d.vm_eyebrow);
     set('cms-vm-title', d.vm_title);
     set('cms-vm-intro', d.vm_intro);
+    set('cms-ol-eyebrow', d.ol_eyebrow);
+    set('cms-ol-title', d.ol_title);
+    set('cms-ol-intro', d.ol_intro);
+    set('cms-ol-kilde', d.ol_kilde);
+    if (d.ol_lenke) setAttr('cms-ol-lenke', 'href', d.ol_lenke);
+    set('cms-ol-lenke', d.ol_lenke_tekst);
     set('cms-pioner-eyebrow', d.pioner_eyebrow);
     set('cms-pioner-title', d.pioner_title);
     set('cms-pioner-intro', d.pioner_intro);
@@ -160,6 +182,34 @@ Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettsei
           <div class="col-span-5 font-headline font-bold italic text-lg">${v.name || ''}</div>
           <div class="col-span-4 text-sm text-on-surface-variant">${v.klasse || ''}</div>
           <div class="col-span-3 font-label text-xs font-bold uppercase tracking-wider text-secondary text-right">${v.ar || ''}</div>
+        </div>
+      `).join('');
+    }
+
+    // OL-deltakere — gruppert per lek
+    if (Array.isArray(d.ol)) {
+      const groups = [];
+      d.ol.forEach(o => {
+        const key = (o.ar || '') + '|' + (o.sted || '') + '|' + (o.klasse || '');
+        let g = groups.find(x => x.key === key);
+        if (!g) { g = { key, ar: o.ar, sted: o.sted, klasse: o.klasse, folk: [] }; groups.push(g); }
+        g.folk.push(o);
+      });
+      document.getElementById('cms-ol-list').innerHTML = groups.map(g => `
+        <div class="bg-surface rounded-3xl p-5 md:p-6 border border-outline-variant grid grid-cols-12 gap-4 items-center">
+          <div class="col-span-12 sm:col-span-3">
+            <div class="font-headline font-black italic text-4xl tracking-tighter text-primary leading-none">${g.ar || ''}</div>
+            <div class="text-sm text-on-surface-variant mt-1.5">${g.sted || ''}</div>
+            ${g.klasse ? `<div class="font-label text-[11px] font-bold uppercase tracking-wider text-secondary mt-1">${g.klasse}</div>` : ''}
+          </div>
+          <div class="col-span-12 sm:col-span-9 space-y-2">
+            ${g.folk.map(p => `
+              <div class="flex items-center justify-between gap-3 bg-surface-container-low rounded-2xl px-4 py-3">
+                <div class="font-headline font-bold italic text-lg">${p.name || ''}</div>
+                ${p.plassering ? `<div class="flex-shrink-0 font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant"><span class="text-primary text-base font-headline italic font-black">${p.plassering}.</span> plass</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
         </div>
       `).join('');
     }

@@ -1,6 +1,6 @@
 {
   "hero_title": "Legender",
-  "hero_subtitle": "Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettseiling — som æresmedlemmer i NBK, verdensmestre, eller pionerer som introduserte sporten til Norge.",
+  "hero_subtitle": "Bak hvert NOR-nummer ligger en historie. Disse navnene har formet norsk brettseiling — som æresmedlemmer i NBK, verdensmestre, olympiere eller pionerer som introduserte sporten til Norge.",
   "hero_image": "/img/uploads/nbk-historisk-retro-svarthvitt.jpg",
   "aresmedlemmer_eyebrow": "NBKs egne",
   "aresmedlemmer_title": "Æresmedlemmer",
@@ -9,19 +9,19 @@
     {
       "name": "Svein Rasmussen",
       "nor": "1",
-      "bragd": "Verdensmester 1983 og 1991, pionér innenfor produksjon av seilbrett",
+      "bragd": "Verdensmester 1983 og 1991, Norges første OL-brettseiler (1984), pionér innenfor produksjon av seilbrett",
       "ar": ""
     },
     {
       "name": "Jannicke Stålstrøm",
       "nor": "3",
-      "bragd": "Blant Norges mest meritterte brettseilere",
+      "bragd": "Blant Norges mest meritterte brettseilere — tre OL (2004, 2008, 2012)",
       "ar": ""
     },
     {
       "name": "Jorunn Horgen",
       "nor": "6",
-      "bragd": "Femdobbel verdensmester (1984, 1986, 1987, 1989, 1992), OL-deltaker Barcelona 1992",
+      "bragd": "Femdobbel verdensmester (1984, 1986, 1987, 1989, 1992), OL-deltaker 1992 og 1996 (5.-plass i Atlanta)",
       "ar": ""
     },
     {
@@ -105,6 +105,105 @@
       "ar": "2007"
     }
   ],
+  "ol_eyebrow": "Fem ringer",
+  "ol_title": "Norske olympiere",
+  "ol_intro": "Brettseiling har vært olympisk øvelse siden Los Angeles 1984. Disse har representert Norge på brett i OL — fra Windglider til foil.",
+  "ol": [
+    {
+      "ar": "1984",
+      "sted": "Los Angeles",
+      "klasse": "Windglider",
+      "name": "Svein Rasmussen",
+      "plassering": "11"
+    },
+    {
+      "ar": "1988",
+      "sted": "Seoul",
+      "klasse": "Division II",
+      "name": "Håkon Nissen-Lie",
+      "plassering": "21"
+    },
+    {
+      "ar": "1992",
+      "sted": "Barcelona",
+      "klasse": "Lechner",
+      "name": "Jorunn Horgen",
+      "plassering": "8"
+    },
+    {
+      "ar": "1992",
+      "sted": "Barcelona",
+      "klasse": "Lechner",
+      "name": "Per Gunnar Haugen",
+      "plassering": "22"
+    },
+    {
+      "ar": "1996",
+      "sted": "Atlanta",
+      "klasse": "Mistral",
+      "name": "Jorunn Horgen",
+      "plassering": "5"
+    },
+    {
+      "ar": "2004",
+      "sted": "Athen",
+      "klasse": "Mistral",
+      "name": "Jannicke Stålstrøm",
+      "plassering": "11"
+    },
+    {
+      "ar": "2008",
+      "sted": "Beijing",
+      "klasse": "RS:X",
+      "name": "Jannicke Stålstrøm",
+      "plassering": "14"
+    },
+    {
+      "ar": "2012",
+      "sted": "London",
+      "klasse": "RS:X",
+      "name": "Jannicke Stålstrøm",
+      "plassering": "19"
+    },
+    {
+      "ar": "2012",
+      "sted": "London",
+      "klasse": "RS:X",
+      "name": "Sebastian Wang-Hansen",
+      "plassering": "24"
+    },
+    {
+      "ar": "2016",
+      "sted": "Rio de Janeiro",
+      "klasse": "RS:X",
+      "name": "Maria Mollestad",
+      "plassering": "12"
+    },
+    {
+      "ar": "2018",
+      "sted": "Buenos Aires (Ungdoms-OL)",
+      "klasse": "Techno 293+",
+      "name": "Helle Oppedal",
+      "plassering": "16"
+    },
+    {
+      "ar": "2020",
+      "sted": "Tokyo (avholdt 2021)",
+      "klasse": "RS:X",
+      "name": "Endre Funnemark",
+      "plassering": "14"
+    },
+    {
+      "ar": "2024",
+      "sted": "Paris",
+      "klasse": "iQFOiL",
+      "name": "Mina Mobekk",
+      "plassering": "11"
+    }
+  ],
+  "ol_kilde": "Kilde: Olympedia. Plassering er sluttplassering i klassen.",
+  "ol_lenke_tekst": "Les historien om OL-brettseilerne",
+  "ol_lenke": "/artikler/norske-olympiere-pa-brett/",
   "pioner_eyebrow": "Hvor det hele startet",
   "pioner_title": "Pionerer",
   "pioner_intro": "I 1972 tok to nordmenn med seg de første brettene fra USA til Asker. Norsk brettseiling hadde fått sine første utøvere.",

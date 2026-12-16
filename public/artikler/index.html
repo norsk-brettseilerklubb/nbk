@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html class="light" lang="no"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artikler | NBK - Norsk Brettseilerklubb</title>
+<meta name="description" content="Artikler fra Norsk Brettseilerklubb — historie, portretter og fagstoff om brettseiling i Norge."/>
+<link rel="canonical" href="https://nbk.no/artikler/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/favicon.ico" sizes="32x32"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    "primary": "#1d5a90", "on-primary": "#ffffff", "secondary": "#ab3600", "on-secondary": "#ffffff", "secondary-container": "#ff6e39",
+    "outline-variant": "#c1c7d1", "outline": "#727780", "on-surface-variant": "#42474f", "on-surface": "#161c27",
+    "surface": "#f9f9ff", "surface-container-low": "#f1f3ff", "surface-container-lowest": "#ffffff"
+  }, fontFamily: { headline: ["Space Grotesk", "sans-serif"], body: ["Plus Jakarta Sans", "sans-serif"], label: ["Lexend", "sans-serif"] } } } };
+</script>
+<style>
+  body { background: #f9f9ff; font-family: 'Plus Jakarta Sans', sans-serif; color: #161c27; }
+</style>
+</head>
+<body>
+
+<nav class="bg-surface/95 backdrop-blur-md sticky top-0 z-40 border-b border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<a href="/"><img src="/img/nbk-logo-bla.svg" alt="NBK – Norsk Brettseilerklubb" class="h-10 w-auto"/></a>
+<div class="hidden md:flex items-center gap-6 font-headline font-bold uppercase text-sm tracking-tight">
+<a href="/" class="hover:text-primary">Nyheter</a>
+<a href="#" class="text-primary border-b-2 border-primary pb-1">Artikler</a>
+<a href="/grener/" class="hover:text-primary">Grener</a>
+<a href="/events/" class="hover:text-primary">Events</a>
+<a href="/medlemskap/" class="hover:text-primary">Medlemskap</a>
+<a href="/om-oss/" class="hover:text-primary">Om Oss</a>
+<a href="/seilnummer/" class="hover:text-primary">Seilnummer</a>
+<a href="/legender/" class="hover:text-primary">Legender</a>
+</div>
+<a href="/medlemskap/" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-secondary to-secondary-container text-on-secondary font-headline font-bold uppercase text-sm tracking-tight hover:scale-105 transition">Bli Medlem</a>
+</div>
+</nav>
+
+<header class="max-w-7xl mx-auto px-6 pt-16 pb-10">
+<span class="font-label text-secondary font-bold uppercase tracking-[0.3em] text-sm mb-4 block">Historie, portretter og fag</span>
+<h1 class="font-headline text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-none">Artikler</h1>
+<p class="mt-6 text-lg text-on-surface-variant leading-relaxed max-w-2xl">Lengre saker om norsk brettseiling — menneskene, historien og sporten.</p>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 pb-24">
+<div id="artikler-liste" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<p class="text-on-surface-variant">Laster artikler…</p>
+</div>
+</main>
+
+<footer class="bg-on-surface text-white py-12">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<div class="font-headline italic font-bold text-2xl">NBK</div>
+<p class="mt-2 text-sm text-white/60">Norsk Brettseilerklubb · Klasseklubb under Norges Seilforbund</p>
+<p class="mt-1 text-sm text-white/60"><a href="mailto:post@nbk.no" class="hover:text-white">post@nbk.no</a> · Org.nr 974 459 183</p>
+</div>
+</footer>
+
+<script>
+(async function () {
+  const el = document.getElementById('artikler-liste');
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const mnd = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
+  const dato = (d) => { const t = new Date(d); return isNaN(t) ? '' : `${t.getUTCDate()}. ${mnd[t.getUTCMonth()]} ${t.getUTCFullYear()}`; };
+  try {
+    const files = await (await fetch('/content/artikler/index.json', { cache: 'no-cache' })).json();
+    const items = (await Promise.all(files.map(async f => {
+      const r = await fetch('/content/artikler/' + f);
+      if (!r.ok) return null;
+      const a = await r.json();
+      a.slug = f.replace(/\.json$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+      return a;
+    }))).filter(a => a && !a.draft);
+    items.sort((a, b) => new Date(b.date) - new Date(a.date));
+    if (!items.length) { el.innerHTML = '<p class="text-on-surface-variant">Ingen artikler ennå.</p>'; return; }
+    el.innerHTML = items.map((a, i) => `
+      <a href="/artikler/${a.slug}/" class="group block bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/40 hover:-translate-y-1 transition-transform duration-300 ${i === 0 ? 'md:col-span-2 lg:col-span-3 md:grid md:grid-cols-2' : ''}">
+        ${a.image ? `<div class="${i === 0 ? 'aspect-[16/10] md:aspect-auto md:h-full' : 'aspect-[16/10]'} overflow-hidden"><img src="${esc(a.image)}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/></div>` : ''}
+        <div class="p-7 ${i === 0 ? 'md:p-10 md:flex md:flex-col md:justify-center' : ''}">
+          <div class="flex items-center gap-3 font-label text-xs">
+            ${a.category ? `<span class="text-secondary font-bold uppercase tracking-[0.2em]">${esc(a.category)}</span><span class="w-1 h-1 rounded-full bg-outline-variant"></span>` : ''}
+            <span class="text-on-surface-variant">${dato(a.date)}</span>
+          </div>
+          <h2 class="mt-3 font-headline font-black italic uppercase tracking-tighter leading-tight group-hover:text-primary transition-colors ${i === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'}">${esc(a.title)}</h2>
+          ${a.summary ? `<p class="mt-3 text-on-surface-variant leading-relaxed ${i === 0 ? '' : 'line-clamp-3'}">${esc(a.summary)}</p>` : ''}
+          <span class="mt-5 inline-block font-label text-xs font-bold uppercase tracking-[0.2em] text-primary">Les artikkelen &rarr;</span>
+        </div>
+      </a>`).join('');
+  } catch (e) {
+    el.innerHTML = '<p class="text-on-surface-variant">Kunne ikke laste artikler.</p>';
+  }
+})();
+</script>
+<script src="/js/bildekreditt.js"></script>
+</body></html>
