@@ -134,6 +134,11 @@ console.log('Manifests generated successfully.');
       const line = raw.trimEnd();
       let m;
       if (!line.trim()) { flushAll(); continue; }
+      if ((m = line.match(/^!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)$/))) {
+        flushAll();
+        out.push(`<figure class="my-10"><div class="relative rounded-2xl overflow-hidden"><img src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy" class="w-full"/></div>${m[3] ? `<figcaption class="mt-2 text-sm text-on-surface-variant">${inline(m[3])}</figcaption>` : ''}</figure>`);
+        continue;
+      }
       if ((m = line.match(/^(#{2,4})\s+(.*)$/))) { flushAll(); const lvl = m[1].length; out.push(`<h${lvl}>${inline(m[2])}</h${lvl}>`); continue; }
       if ((m = line.match(/^\s*[-*]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.tag !== 'ul') { flushList(); list = { tag: 'ul', items: [] }; } list.items.push(m[1]); continue; }
       if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.tag !== 'ol') { flushList(); list = { tag: 'ol', items: [] }; } list.items.push(m[1]); continue; }
